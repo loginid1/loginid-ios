@@ -47,15 +47,8 @@ let package = Package(
 
         // MARK: - MFA
         .target(
-            name: "LoginIDAPIClient",
-            path: "LoginIDMFA/Sources/LoginIDAPIClient"
-        ),
-        .target(
             name: "LoginIDMFA",
-            dependencies: [
-                "LoginIDAPIClient",
-                "LoginIDCore"
-            ],
+            dependencies: ["LoginIDCore"],
             path: "LoginIDMFA/Sources/LoginIDMFA"
         ),
         .testTarget(

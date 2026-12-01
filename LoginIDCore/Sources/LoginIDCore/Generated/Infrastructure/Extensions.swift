@@ -104,26 +104,6 @@ extension ParameterConvertible where Self: Encodable {
     }
 }
 
-extension String: @retroactive CodingKey {
-
-    public var stringValue: String {
-        return self
-    }
-
-    public init?(stringValue: String) {
-        self.init(stringLiteral: stringValue)
-    }
-
-    public var intValue: Int? {
-        return nil
-    }
-
-    public init?(intValue: Int) {
-        return nil
-    }
-
-}
-
 extension KeyedEncodingContainerProtocol {
 
     public mutating func encodeArray<T>(_ values: [T], forKey key: Self.Key) throws where T: Encodable {
@@ -149,7 +129,7 @@ extension KeyedEncodingContainerProtocol {
         }
     }
 
-    public mutating func encode(_ value: Decimal, forKey key: Self.Key) throws {
+    internal mutating func encode(_ value: Decimal, forKey key: Self.Key) throws {
         let decimalNumber = NSDecimalNumber(decimal: value)
         let numberFormatter = NumberFormatter()
         numberFormatter.numberStyle = .decimal
@@ -158,7 +138,7 @@ extension KeyedEncodingContainerProtocol {
         try encode(formattedString, forKey: key)
     }
 
-    public mutating func encodeIfPresent(_ value: Decimal?, forKey key: Self.Key) throws {
+    internal mutating func encodeIfPresent(_ value: Decimal?, forKey key: Self.Key) throws {
         if let value = value {
             try encode(value, forKey: key)
         }
@@ -202,7 +182,7 @@ extension KeyedDecodingContainerProtocol {
         return map
     }
 
-    public func decode(_ type: Decimal.Type, forKey key: Self.Key) throws -> Decimal {
+    internal func decode(_ type: Decimal.Type, forKey key: Self.Key) throws -> Decimal {
         let stringValue = try decode(String.self, forKey: key)
         guard let decimalValue = Decimal(string: stringValue) else {
             let context = DecodingError.Context(codingPath: [key], debugDescription: "The key \(key) couldn't be converted to a Decimal value")
@@ -212,7 +192,7 @@ extension KeyedDecodingContainerProtocol {
         return decimalValue
     }
 
-    public func decodeIfPresent(_ type: Decimal.Type, forKey key: Self.Key) throws -> Decimal? {
+    internal func decodeIfPresent(_ type: Decimal.Type, forKey key: Self.Key) throws -> Decimal? {
         guard let stringValue = try decodeIfPresent(String.self, forKey: key) else {
             return nil
         }
